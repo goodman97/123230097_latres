@@ -1,10 +1,18 @@
+/// Model data artikel yang digunakan di seluruh aplikasi.
 class ArticleModel {
+  // ID unik artikel dari API.
   final int id;
+  // Judul artikel.
   final String title;
+  // URL gambar artikel.
   final String imageUrl;
+  // Ringkasan artikel.
   final String summary;
+  // Nama sumber berita.
   final String newsSite;
+  // Tanggal publikasi.
   final String publishedAt;
+  // URL lengkap artikel.
   final String url;
 
   ArticleModel({
@@ -17,6 +25,7 @@ class ArticleModel {
     required this.url,
   });
 
+  /// Membuat instance ArticleModel dari JSON API.
   factory ArticleModel.fromJson(Map<String, dynamic> json) {
     return ArticleModel(
       id: json['id'],

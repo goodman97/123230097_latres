@@ -1,9 +1,15 @@
+// Mengimpor paket Flutter untuk widget dan Material Design.
 import 'package:flutter/material.dart';
 
+/// Widget kartu menu reusable yang menampilkan judul, deskripsi, dan gambar.
 class MenuCard extends StatelessWidget {
+  // Judul kategori menu.
   final String title;
+  // Deskripsi pendek yang muncul di bawah judul.
   final String? description;
+  // Callback ketika kartu ditekan.
   final VoidCallback onTap;
+  // URL gambar ilustrasi untuk kartu.
   final String? imageUrl;
 
   const MenuCard({
@@ -16,6 +22,7 @@ class MenuCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Build tampilan kartu menu dengan gambar atau icon, judul, dan deskripsi.
     return GestureDetector(
       onTap: onTap,
       child: Card(

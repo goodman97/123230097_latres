@@ -14,6 +14,10 @@ class _LoginPageState extends State<LoginPage> {
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();
 
+  /// Proses login: cek kecocokan username dan password yang tersimpan.
+  ///
+  /// Jika cocok, simpan status login dan navigasi ke HomePage.
+  /// Jika tidak cocok, tampilkan pesan kesalahan.
   Future<void> login() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -39,6 +43,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Build tampilan halaman login dengan form dan tombol aksi.
     return Scaffold(
       appBar: AppBar(title: const Text('Login')),
       body: Padding(

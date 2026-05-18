@@ -1,11 +1,16 @@
+// Mengimpor dukungan JSON decoding.
 import 'dart:convert';
+// Mengimpor paket HTTP untuk request jaringan.
 import 'package:http/http.dart' as http;
+// Model Artikel untuk memetakan response API.
 import '../models/article_model.dart';
 
+// Service untuk memanggil API dan mengembalikan data artikel.
 class ApiService {
   static const String baseUrl =
       'https://api.spaceflightnewsapi.net/v4';
 
+  /// Mengambil data artikel dari API berdasarkan kategori menu.
   static Future<List<ArticleModel>> fetchData(String menu) async {
     String endpoint = '';
 

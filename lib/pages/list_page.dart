@@ -1,9 +1,15 @@
+// Mengimpor paket Flutter untuk widget dan Material Design.
 import 'package:flutter/material.dart';
+// Model Artikel yang digunakan untuk menampilkan data pada list.
 import '../models/article_model.dart';
+// Service API untuk mengambil data artikel.
 import '../services/api_service.dart';
+// Halaman detail yang dituju saat item list ditekan.
 import 'detail_page.dart';
 
+// Widget halaman daftar artikel berdasarkan kategori menu.
 class ListPage extends StatefulWidget {
+  // Parameter menu yang menentukan kategori data.
   final String menu;
 
   const ListPage({
@@ -16,17 +22,21 @@ class ListPage extends StatefulWidget {
 }
 
 class _ListPageState extends State<ListPage> {
+  // Future untuk menampung hasil pemanggilan API.
   late Future<List<ArticleModel>> futureData;
 
   @override
   void initState() {
     super.initState();
+    // Ambil data artikel sesuai kategori menu saat halaman dibuat.
     futureData = ApiService.fetchData(widget.menu);
   }
 
   @override
   Widget build(BuildContext context) {
+    // Build halaman daftar artikel dengan AppBar dan FutureBuilder.
     return Scaffold(
+      // AppBar dengan teks kategori sesuai menu.
       appBar: AppBar(
         backgroundColor: Colors.black,
         elevation: 0,

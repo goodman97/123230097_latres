@@ -1,7 +1,11 @@
+// Mengimpor paket Flutter untuk widget dan Material Design.
 import 'package:flutter/material.dart';
+// Mengimpor paket url_launcher untuk membuka link browser.
 import 'package:url_launcher/url_launcher.dart';
+// Model artikel yang akan ditampilkan detailnya.
 import '../models/article_model.dart';
 
+// Halaman detail artikel yang menerima objek ArticleModel.
 class DetailPage extends StatelessWidget {
   final ArticleModel article;
 
@@ -10,6 +14,7 @@ class DetailPage extends StatelessWidget {
     required this.article,
   });
 
+  /// Membuka URL artikel di browser jika memungkinkan.
   Future<void> openUrl() async {
     final Uri uri = Uri.parse(article.url);
 
@@ -20,6 +25,7 @@ class DetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Build tampilan detail artikel beserta tombol buka browser.
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.black,
@@ -34,6 +40,7 @@ class DetailPage extends StatelessWidget {
         ),
       ),
 
+      // Tombol mengarahkan user ke alamat artikel di browser.
       floatingActionButton: FloatingActionButton(
         onPressed: openUrl,
         child: const Icon(Icons.open_in_browser),

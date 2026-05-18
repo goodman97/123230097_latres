@@ -12,6 +12,9 @@ class _RegisterPageState extends State<RegisterPage> {
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();
 
+  /// Menyimpan akun baru ke SharedPreferences.
+  ///
+  /// Setelah pendaftaran sukses, tampilkan snack bar dan kembali ke halaman login.
   Future<void> register() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -27,6 +30,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Build tampilan halaman register dengan input username dan password.
     return Scaffold(
       appBar: AppBar(title: const Text('Register')),
       body: Padding(
